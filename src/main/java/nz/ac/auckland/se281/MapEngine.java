@@ -8,6 +8,7 @@ import java.util.Map;
 public class MapEngine {
 
   private Map<String, Country> fullCountryInformation = new HashMap<>();
+  private Graph<String> countryGraph = new Graph<>();
 
   public MapEngine() {
     // add other code here if you wan
@@ -27,6 +28,30 @@ public class MapEngine {
 
       Country newCountry = new Country(countryInfo[0], countryInfo[1], countryInfo[2]);
       fullCountryInformation.put(countryInfo[0], newCountry);
+    }
+
+    // Creates a graph for the country and its neighbours
+    for (String adjacent : adjacencies) {
+      String[] neighbouringCountries;
+      neighbouringCountries = adjacent.split(",");
+
+      countryGraph.addVertex(neighbouringCountries[0]);
+      // Adds neighbours to countries
+      for (String neigbouringCountry : neighbouringCountries) {
+        // Skip first iteration
+        if (neighbouringCountries[0] == neigbouringCountry) {
+          continue;
+        }
+
+        countryGraph.addEdge(neighbouringCountries[0], neigbouringCountry);
+
+        // Add to country ArrayList
+        for (String countryName : fullCountryInformation.keySet()) {
+          if (countryName.equals(neighbouringCountries[0])) {
+            fullCountryInformation.get(countryName).addNeigbouringCountry(neigbouringCountry);
+          }
+        }
+      }
     }
   }
 
