@@ -31,7 +31,12 @@ public class MapEngine {
   }
 
   /** this method is invoked when the user run the command info-country. */
-  public void showInfoCountry() {}
+  public void showInfoCountry() {
+    String input = Utils.scanner.nextLine();
+
+    MessageCli.COUNTRY_INFO.printMessage(
+        input, "Asia", "3", "[Middle East, Afghanistan, China, Siam]");
+  }
 
   /** this method is invoked when the user run the command route. */
   public void showRoute() {}
