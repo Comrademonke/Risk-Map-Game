@@ -32,4 +32,10 @@ public class Country {
   public void addNeigbouringCountry(String neighbour) {
     neighbours.add(neighbour);
   }
+
+  @Override
+  public String toString() {
+    return MessageCli.COUNTRY_INFO.getMessage(
+        name, continent, fuelCost, String.valueOf(neighbours));
+  }
 }
