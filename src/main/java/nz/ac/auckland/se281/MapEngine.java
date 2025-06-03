@@ -59,10 +59,33 @@ public class MapEngine {
   public void showInfoCountry() {
     MessageCli.INSERT_COUNTRY.printMessage();
 
-    String input = Utils.scanner.nextLine();
-    String inputFormat = input.trim();
-
+    // Checks for a valid input
+    String inputFormat = isValidInput();
     System.out.println(fullCountryInformation.get(inputFormat));
+  }
+
+  private void doesCountryExist(String input) throws CountryExceptions {
+    if ((!fullCountryInformation.containsKey(input))) {
+      throw new CountryExceptions("Country does not exist");
+    }
+  }
+
+  private String isValidInput() {
+    // Try checking input and then catch exception
+    while (true) {
+      String input = Utils.scanner.nextLine();
+      // Checks input and formats the input
+      String inputFormat = input.trim();
+      inputFormat = Utils.capitalizeFirstLetterOfEachWord(input);
+
+      try {
+        // Returns when country does exist
+        doesCountryExist(inputFormat);
+        return inputFormat;
+      } catch (CountryExceptions e) {
+        System.out.println(e.getMessage());
+      }
+    }
   }
 
   /** this method is invoked when the user run the command route. */
