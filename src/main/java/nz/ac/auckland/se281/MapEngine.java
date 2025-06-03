@@ -66,7 +66,7 @@ public class MapEngine {
 
   private void doesCountryExist(String input) throws CountryExceptions {
     if ((!fullCountryInformation.containsKey(input))) {
-      throw new CountryExceptions("Country does not exist");
+      throw new CountryExceptions(MessageCli.INVALID_COUNTRY.getMessage(input));
     }
   }
 
