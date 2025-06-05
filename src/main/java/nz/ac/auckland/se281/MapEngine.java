@@ -89,5 +89,15 @@ public class MapEngine {
   }
 
   /** this method is invoked when the user run the command route. */
-  public void showRoute() {}
+  public void showRoute() {
+    // Checks for a valid starting country and a valid ending country
+    MessageCli.INSERT_SOURCE.printMessage();
+    String startingCountry = isValidInput();
+    MessageCli.INSERT_DESTINATION.printMessage();
+    String endingCountry = isValidInput();
+
+    if (startingCountry.equals(endingCountry)) {
+      MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    }
+  }
 }
