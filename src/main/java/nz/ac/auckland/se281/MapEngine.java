@@ -134,16 +134,20 @@ public class MapEngine {
       }
 
       ArrayList<String> visitedContinents = new ArrayList<>();
+      int journeyFuel = 0;
 
+      // finds the total fuel consumption and fuel consumption for each continent
       for (String continent : travelInformation.keySet()) {
         int totalContinentFuel = 0;
         for (String fuelCost : travelInformation.get(continent)) {
           totalContinentFuel = totalContinentFuel + Integer.valueOf(fuelCost);
         }
+        journeyFuel = totalContinentFuel;
         visitedContinents.add(continent + " (" + totalContinentFuel + ")");
       }
 
       MessageCli.CONTINENT_INFO.printMessage(visitedContinents.toString());
+      MessageCli.FUEL_INFO.printMessage(String.valueOf(journeyFuel));
     }
   }
 }
