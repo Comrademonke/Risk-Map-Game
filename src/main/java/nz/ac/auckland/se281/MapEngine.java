@@ -135,12 +135,20 @@ public class MapEngine {
 
       ArrayList<String> visitedContinents = new ArrayList<>();
       int journeyFuel = 0;
+      String continentMostSpentFuel = null;
+      int continentMostSpentFuelValue = 0;
 
       // finds the total fuel consumption and fuel consumption for each continent
       for (String continent : travelInformation.keySet()) {
         int totalContinentFuel = 0;
         for (String fuelCost : travelInformation.get(continent)) {
           totalContinentFuel = totalContinentFuel + Integer.valueOf(fuelCost);
+          // Finds the continent with the most spent fuel and assigns the continent and fuel cost to
+          // a variable
+          if (totalContinentFuel > continentMostSpentFuelValue) {
+            continentMostSpentFuelValue = totalContinentFuel;
+            continentMostSpentFuel = continent;
+          }
         }
         // calculates the total journey fuel from each continent
         journeyFuel = journeyFuel + totalContinentFuel;
@@ -149,6 +157,8 @@ public class MapEngine {
 
       MessageCli.CONTINENT_INFO.printMessage(visitedContinents.toString());
       MessageCli.FUEL_INFO.printMessage(String.valueOf(journeyFuel));
+      MessageCli.FUEL_CONTINENT_INFO.printMessage(
+          continentMostSpentFuel + " (" + continentMostSpentFuelValue + ")");
     }
   }
 }
