@@ -76,7 +76,7 @@ public class MapEngine {
       String input = Utils.scanner.nextLine();
       // Checks input and formats the input
       String inputFormat = input.trim();
-      inputFormat = Utils.capitalizeFirstLetterOfEachWord(input);
+      inputFormat = Utils.capitalizeFirstLetterOfEachWord(inputFormat);
 
       try {
         // Returns when country does exist
@@ -97,7 +97,7 @@ public class MapEngine {
     String endingCountry = isValidInput();
 
     // Finding the fastest route
-    List<String> fastestRoute = countryGraph.getPathBFS(startingCountry, endingCountry);
+    List<String> fastestRoute = countryGraph.getFastestRoute(startingCountry, endingCountry);
 
     // Prints message based off fastest route size
     if (fastestRoute.size() == 1) {

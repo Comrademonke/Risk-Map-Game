@@ -14,7 +14,6 @@ public class Country {
     this.name = name;
     this.continent = continent;
     this.fuelCost = fuelCost;
-    neighbours = new ArrayList<>();
   }
 
   public String getName() {
