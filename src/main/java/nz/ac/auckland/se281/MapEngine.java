@@ -96,8 +96,14 @@ public class MapEngine {
     MessageCli.INSERT_DESTINATION.printMessage();
     String endingCountry = isValidInput();
 
-    if (startingCountry.equals(endingCountry)) {
+    // Finding the fastest route
+    List<String> fastestRoute = countryGraph.getPathBFS(startingCountry, endingCountry);
+
+    // Prints message based off fastest route size
+    if (fastestRoute.size() == 1) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
+    } else if (fastestRoute.size() > 3) {
+      MessageCli.ROUTE_INFO.printMessage(fastestRoute.toString());
     }
   }
 }
