@@ -1,6 +1,10 @@
 package nz.ac.auckland.se281;
 
+import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -104,6 +108,42 @@ public class MapEngine {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
     } else if (fastestRoute.size() >= 2) {
       MessageCli.ROUTE_INFO.printMessage(fastestRoute.toString());
+
+      LinkedHashMap<String, Deque<String>> travelInformation = new LinkedHashMap<>();
+      String lastContinent = null;
+
+      // Finding the continents travelled
+      for (String countryRoute : fastestRoute) {
+        for (Country country : fullCountryInformation.values()) {
+          // if country is found then get fuel cost and continent
+          if (country.getName().equals(countryRoute)) {
+
+            // HashMap for storing the continent and fuel cost
+            travelInformation.putIfAbsent(country.getContinent(), new LinkedList<String>());
+            travelInformation.get(country.getContinent()).add(country.getFuelCost());
+            lastContinent = country.getContinent();
+          }
+        }
+      }
+
+      // Removes the first fuel cost and last fuel cost
+      travelInformation.get(lastContinent).removeLast();
+      for (String continent : travelInformation.keySet()) {
+        travelInformation.get(continent).pop();
+        break;
+      }
+
+      ArrayList<String> visitedContinents = new ArrayList<>();
+
+      for (String continent : travelInformation.keySet()) {
+        int totalContinentFuel = 0;
+        for (String fuelCost : travelInformation.get(continent)) {
+          totalContinentFuel = totalContinentFuel + Integer.valueOf(fuelCost);
+        }
+        visitedContinents.add(continent + " (" + totalContinentFuel + ")");
+      }
+
+      MessageCli.CONTINENT_INFO.printMessage(visitedContinents.toString());
     }
   }
 }
