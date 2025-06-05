@@ -142,7 +142,8 @@ public class MapEngine {
         for (String fuelCost : travelInformation.get(continent)) {
           totalContinentFuel = totalContinentFuel + Integer.valueOf(fuelCost);
         }
-        journeyFuel = totalContinentFuel;
+        // calculates the total journey fuel from each continent
+        journeyFuel = journeyFuel + totalContinentFuel;
         visitedContinents.add(continent + " (" + totalContinentFuel + ")");
       }
 
