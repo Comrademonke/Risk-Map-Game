@@ -102,7 +102,7 @@ public class MapEngine {
     // Prints message based off fastest route size
     if (fastestRoute.size() == 1) {
       MessageCli.NO_CROSSBORDER_TRAVEL.printMessage();
-    } else if (fastestRoute.size() > 2) {
+    } else if (fastestRoute.size() >= 2) {
       MessageCli.ROUTE_INFO.printMessage(fastestRoute.toString());
     }
   }
