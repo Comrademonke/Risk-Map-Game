@@ -166,8 +166,8 @@ public class MapEngine {
         continentMostSpentFuelValue = 0;
       }
 
-      MessageCli.CONTINENT_INFO.printMessage(visitedContinents.toString());
       MessageCli.FUEL_INFO.printMessage(String.valueOf(journeyFuel));
+      MessageCli.CONTINENT_INFO.printMessage(visitedContinents.toString());
       MessageCli.FUEL_CONTINENT_INFO.printMessage(
           continentMostSpentFuel + " (" + continentMostSpentFuelValue + ")");
     }
